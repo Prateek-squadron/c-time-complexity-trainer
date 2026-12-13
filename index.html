@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C Time Complexity Trainer | DAA Practice Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo-badge">O(n)</div>
+      <div>
+        <h1>C Time Complexity Trainer</h1>
+        <p class="subtitle">Interactive MCQ Practice &bull; Easy / Medium / Hard &bull; Step-by-Step Derivations</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="stat-pill" title="Answered correctly">
+        <span class="stat-label">Score</span>
+        <span id="stat-score" class="stat-value">0 / 0</span>
+      </div>
+      <div class="stat-pill" title="Current correct streak">
+        <span class="stat-label">Streak</span>
+        <span id="stat-streak" class="stat-value">0</span>
+      </div>
+      <button id="btn-cheatsheet" class="btn btn-secondary">Cheat Sheet</button>
+      <button id="btn-reset" class="btn btn-ghost" title="Clear saved progress">Reset</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Filter & Progress Bar -->
+    <section class="controls-bar">
+      <div class="filter-group">
+        <span class="filter-label">Difficulty:</span>
+        <div class="pill-group" id="difficulty-filters">
+          <button class="filter-pill active" data-diff="all">All (30)</button>
+          <button class="filter-pill diff-easy" data-diff="easy">Easy (10)</button>
+          <button class="filter-pill diff-medium" data-diff="medium">Medium (10)</button>
+          <button class="filter-pill diff-hard" data-diff="hard">Hard (10)</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Topic:</span>
+        <select id="topic-filter" class="select-input">
+          <option value="all">All Topics</option>
+          <option value="Single Loops">Single Loops</option>
+          <option value="Nested Loops">Nested Loops</option>
+          <option value="Logarithmic & Sqrt">Logarithmic &amp; Sqrt</option>
+          <option value="Recursion">Recursion</option>
+          <option value="C Traps">C Traps &amp; Conventions</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <!-- Main Workspace: Question Card + Sidebar Navigator -->
+    <div class="workspace">
+      <section class="question-panel">
+        <div class="question-card" id="question-card">
+          <div class="q-header">
+            <div class="q-meta">
+              <span id="q-number" class="q-number">Question 1 of 30</span>
+              <span id="q-diff-badge" class="badge badge-easy">Easy</span>
+              <span id="q-topic-badge" class="badge badge-topic">Single Loops</span>
+            </div>
+            <button id="btn-hint" class="btn btn-hint">Show Hint</button>
+          </div>
+
+          <h2 id="q-prompt" class="q-prompt">What is the time complexity of this C code?</h2>
+
+          <div id="q-hint-box" class="hint-box hidden">
+            <strong>Hint:</strong> <span id="q-hint-text"></span>
+          </div>
+
+          <div class="code-wrapper">
+            <div class="code-topbar">
+              <span>snippet.c</span>
+              <span class="code-lang">C99</span>
+            </div>
+            <pre class="code-block"><code id="q-code"></code></pre>
+          </div>
+
+          <div id="options-list" class="options-list"></div>
+
+          <div id="explanation-panel" class="explanation-panel hidden">
+            <div id="verdict-banner" class="verdict-banner"></div>
+            <div class="exp-section">
+              <h3>Step-by-Step Derivation</h3>
+              <div id="exp-steps" class="exp-body"></div>
+            </div>
+            <div class="exp-grid">
+              <div class="exp-box exp-trap">
+                <h4>Common Trap</h4>
+                <p id="exp-trap-text"></p>
+              </div>
+              <div class="exp-box exp-rule">
+                <h4>Exam Shortcut</h4>
+                <p id="exp-rule-text"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="q-footer">
+            <button id="btn-prev" class="btn btn-secondary">&larr; Previous</button>
+            <span class="keyboard-hint">Keys: 1-4 to answer &bull; &larr;/&rarr; to navigate</span>
+            <button id="btn-next" class="btn btn-primary">Next Question &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="navigator-panel">
+        <div class="nav-card">
+          <h3>Question Map</h3>
+          <div class="nav-legend">
+            <span><i class="dot dot-current"></i> Current</span>
+            <span><i class="dot dot-correct"></i> Correct</span>
+            <span><i class="dot dot-wrong"></i> Wrong</span>
+          </div>
+          <div id="question-grid" class="question-grid"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Cheat Sheet Modal -->
+  <div id="cheatsheet-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Time Complexity Quick Reference Cheat Sheet</h2>
+        <button id="btn-close-modal" class="btn btn-ghost">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="cs-lead"><strong>Growth Hierarchy:</strong> <code>O(1) &lt; O(log log n) &lt; O(log n) &lt; O(&radic;n) &lt; O(n) &lt; O(n log n) &lt; O(n&sup2;) &lt; O(n&sup3;) &lt; O(2&#8319;)</code></p>
+        <table class="cs-table">
+          <thead>
+            <tr>
+              <th>Pattern</th>
+              <th>C Code Signature</th>
+              <th>Complexity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Constant / Fixed Bound</td>
+              <td><code>for (i = 0; i &lt; 100; i++)</code></td>
+              <td><code>O(1)</code></td>
+            </tr>
+            <tr>
+              <td>Linear Step (+c / -c)</td>
+              <td><code>for (i = 0; i &lt; n; i += 2)</code></td>
+              <td><code>O(n)</code></td>
+            </tr>
+            <tr>
+              <td>Multiply / Divide Step</td>
+              <td><code>for (i = 1; i &lt; n; i *= 2)</code></td>
+              <td><code>O(log n)</code></td>
+            </tr>
+            <tr>
+              <td>Squaring Step</td>
+              <td><code>for (i = 2; i &lt; n; i = i * i)</code></td>
+              <td><code>O(log log n)</code></td>
+            </tr>
+            <tr>
+              <td>Square Root Bound</td>
+              <td><code>for (i = 1; i * i &lt;= n; i++)</code></td>
+              <td><code>O(&radic;n)</code></td>
+            </tr>
+            <tr>
+              <td>Nested Constant Inner</td>
+              <td><code>for (i &lt; n) for (j &lt; 5)</code></td>
+              <td><code>O(n)</code></td>
+            </tr>
+            <tr>
+              <td>Nested Triangular</td>
+              <td><code>for (i &lt; n) for (j &lt; i)</code></td>
+              <td><code>O(n&sup2;)</code></td>
+            </tr>
+            <tr>
+              <td>Linear &times; Logarithmic</td>
+              <td><code>for (i &lt; n) for (j = 1; j &lt; n; j *= 2)</code></td>
+              <td><code>O(n log n)</code></td>
+            </tr>
+            <tr>
+              <td>Geometric Halving Inner</td>
+              <td><code>for (i = n; i &gt; 0; i /= 2) for (j &lt; i)</code></td>
+              <td><code>O(n)</code></td>
+            </tr>
+            <tr>
+              <td><code>strlen()</code> in Condition</td>
+              <td><code>for (i = 0; i &lt; strlen(s); i++)</code></td>
+              <td><code>O(n&sup2;)</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
